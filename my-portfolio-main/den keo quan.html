@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đèn Kéo Quân 3D - Javascript</title>
+    <style>
+        body {
+            margin: 0;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: sans-serif;
+            flex-direction: column;
+        }
+        
+        h1 {
+            color: #fff;
+            margin-bottom: 50px;
+            text-shadow: 0 0 10px #ff00de;
+        }
+        /* Nút quay về trang chủ */
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: white;
+            color: black;
+        }
+        /* Vùng chứa 3D */
+        
+        .scene {
+            width: 200px;
+            height: 150px;
+            perspective: 1000px;
+            /* Tạo chiều sâu */
+        }
+        /* Trục quay */
+        
+        .carousel {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            /* Giữ không gian 3D cho các mặt con */
+            /* Animation quay tròn: tên_animation thời_gian kiểu_chạy lặp_vô_tận */
+            animation: rotation 15s infinite linear;
+        }
+        /* Các mặt của đèn */
+        
+        .carousel__cell {
+            position: absolute;
+            width: 190px;
+            height: 140px;
+            left: 10px;
+            top: 10px;
+            border: 2px solid cyan;
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 15px cyan;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            font-weight: bold;
+            /* Tính toán vị trí 6 mặt tạo thành hình lục giác */
+            /* 360 độ / 6 mặt = 60 độ mỗi mặt */
+            /* TranslateZ = khoảng cách từ tâm ra mặt = (Width / 2) / tan(30deg) ~ 170px. 
+               Để rộng hơn ta để 200px hoặc 250px */
+        }
+        
+        .carousel__cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+        /* Định nghĩa vị trí 6 mặt */
+        
+        .carousel__cell:nth-child(1) {
+            transform: rotateY(0deg) translateZ(250px);
+        }
+        
+        .carousel__cell:nth-child(2) {
+            transform: rotateY(60deg) translateZ(250px);
+        }
+        
+        .carousel__cell:nth-child(3) {
+            transform: rotateY(120deg) translateZ(250px);
+        }
+        
+        .carousel__cell:nth-child(4) {
+            transform: rotateY(180deg) translateZ(250px);
+        }
+        
+        .carousel__cell:nth-child(5) {
+            transform: rotateY(240deg) translateZ(250px);
+        }
+        
+        .carousel__cell:nth-child(6) {
+            transform: rotateY(300deg) translateZ(250px);
+        }
+        /* Định nghĩa Animation */
+        
+        @keyframes rotation {
+            from {
+                transform: rotateY(0deg);
+            }
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back-btn">← Quay lại Portfolio</a>
+    <h1>Đèn Kéo Quân (Rê chuột để dừng)</h1>
+
+    <div class="scene">
+        <div class="carousel" id="myLantern">
+            <div class="carousel__cell"><img src="https://hashtag.al/wp-content/uploads/2019/04/636728950180145030_1131.jpg" alt="1"></div>
+            <div class="carousel__cell"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFd4b-6faguORtER6VtbbF1ez_u7SbgmyAGw&s" alt="2"></div>
+            <div class="carousel__cell"><img src="https://cdn.pamfleti.net/pamfleti.net/media3/-900-0-1694180361xmesi-984.png" alt="3"></div>
+            <div class="carousel__cell"><img src="https://i.vietgiaitri.com/2020/4/4/man-trinh-dien-cua-mesi-khien-sir-alex-ferguson-run-ray-a8e-4817385.jpg" alt="4"></div>
+            <div class="carousel__cell"><img src="https://photo.znews.vn/w660/Uploaded/mdf_rexqdd/2016_12_17/2.jpg" alt="5"></div>
+            <div class="carousel__cell"><img src="https://www.thestatesman.com/wp-content/uploads/2017/08/1487826148-lionel-messi-barcelona-vs-real-soceidad.jpg" alt="6"></div>
+        </div>
+    </div>
+
+    <script>
+        // Lấy đối tượng đèn lồng
+        const lantern = document.getElementById('myLantern');
+        const scene = document.querySelector('.scene');
+
+        // Sự kiện: Khi chuột đi VÀO vùng đèn -> Dừng quay
+        scene.addEventListener('mouseenter', function() {
+            lantern.style.animationPlayState = 'paused';
+            console.log('Đèn đã dừng');
+        });
+
+        // Sự kiện: Khi chuột đi RA KHỎI vùng đèn -> Quay tiếp
+        scene.addEventListener('mouseleave', function() {
+            lantern.style.animationPlayState = 'running';
+            console.log('Đèn tiếp tục quay');
+        });
+    </script>
+
+</body>
+
+</html>
